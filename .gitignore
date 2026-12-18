@@ -1,0 +1,9 @@
+.env
+.env.*
+*.sqlite*
+*.db
+__pycache__/
+*.pyc
+.venv/
+respaldo*.json
+sgsi.json

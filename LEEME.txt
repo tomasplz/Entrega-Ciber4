@@ -1,0 +1,26 @@
+Gestión de activos y análisis de riesgos
+Caso de estudio de la Clínica Altovalle
+
+Para revisar los resultados sin instalar nada, abre Informe-ejemplo.pdf.
+
+Para probar la aplicación
+
+1. Descomprime el ZIP y abre la carpeta SGSI.
+2. Inicia Docker Desktop o Docker Engine con Docker Compose. La primera
+   compilación requiere conexión a internet.
+3. Abre una terminal en la carpeta que contiene compose.yaml y ejecuta
+
+   docker compose up -d --build
+
+4. Cuando el servidor esté listo, entra en http://localhost:5000
+   No abras index.html directamente. No se requiere usuario ni contraseña.
+5. En el panel, selecciona una celda de la matriz para revisar sus riesgos.
+   En Incidentes, abre Ver DRP para consultar la recuperación del RCE.
+   En Datos y exportación puedes descargar un PDF con los datos guardados.
+6. Para detener la aplicación conservando los registros, ejecuta
+
+   docker compose stop
+
+SQLite se inicializa con los datos ficticios de seed.json en un volumen
+local de Docker. Usa solo datos de prueba. Consulta README.md si el puerto
+5000 está ocupado o si necesitas respaldar el caso.

@@ -1,0 +1,21 @@
+name: sgsi-academico
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:${SGSI_PORT:-5000}:5000"
+    volumes:
+      - datos:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/state')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+volumes:
+  datos:

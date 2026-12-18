@@ -1,0 +1,960 @@
+{
+  "org": "Clínica Altovalle",
+  "a": [
+    {
+      "id": "A1",
+      "name": "Fichas clínicas",
+      "C": "5",
+      "I": "5",
+      "D": "4",
+      "why": "Datos sensibles masivos. Un error puede dañar al paciente. Hay atención en papel por unas horas.",
+      "deps": [],
+      "type": "Primario",
+      "owner": "Dirección médica",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    },
+    {
+      "id": "A2",
+      "name": "Atención de urgencia",
+      "C": "4",
+      "I": "5",
+      "D": "5",
+      "why": "Datos individuales sensibles. Una decisión errónea o una demora prolongada puede causar daño grave.",
+      "deps": [],
+      "type": "Primario",
+      "owner": "Dirección médica",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    },
+    {
+      "id": "A3",
+      "name": "Bonos electrónicos",
+      "C": "3",
+      "I": "3",
+      "D": "3",
+      "why": "Datos individuales, errores de cobro y posible postergación de 24 h.",
+      "deps": [],
+      "type": "Primario",
+      "owner": "Jefatura TI",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    },
+    {
+      "id": "A4",
+      "name": "Registro clínico electrónico",
+      "C": "4",
+      "I": "4",
+      "D": "4",
+      "why": "Base local con acceso clínico general y contingencia en papel.",
+      "deps": [
+        "A1"
+      ],
+      "type": "Soporte",
+      "owner": "Jefatura TI",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    },
+    {
+      "id": "A5",
+      "name": "VPN",
+      "C": "3",
+      "I": "3",
+      "D": "3",
+      "why": "Acceso remoto de médicos al registro clínico.",
+      "deps": [
+        "A1"
+      ],
+      "type": "Soporte",
+      "owner": "Jefatura TI",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    },
+    {
+      "id": "A6",
+      "name": "NAS de respaldos",
+      "C": "3",
+      "I": "3",
+      "D": "3",
+      "why": "Copia diaria de las fichas en el dominio.",
+      "deps": [
+        "A1"
+      ],
+      "type": "Soporte",
+      "owner": "Jefatura TI",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    },
+    {
+      "id": "A7",
+      "name": "Estaciones de pabellón",
+      "C": "4",
+      "I": "4",
+      "D": "4",
+      "why": "Acceso compartido a datos clínicos.",
+      "deps": [
+        "A1"
+      ],
+      "type": "Soporte",
+      "owner": "Jefatura TI",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    },
+    {
+      "id": "A8",
+      "name": "Red clínica",
+      "C": "3",
+      "I": "4",
+      "D": "4",
+      "why": "Segmento común para equipos médicos y servidores.",
+      "deps": [
+        "A1",
+        "A2"
+      ],
+      "type": "Soporte",
+      "owner": "Jefatura TI",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    },
+    {
+      "id": "A9",
+      "name": "Enlace de fibra",
+      "C": "2",
+      "I": "2",
+      "D": "3",
+      "why": "Proveedor único para bonos.",
+      "deps": [
+        "A3"
+      ],
+      "type": "Soporte",
+      "owner": "Jefatura TI",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    },
+    {
+      "id": "A10",
+      "name": "Disco externo",
+      "C": "2",
+      "I": "2",
+      "D": "2",
+      "why": "Copia mensual de fichas sin cifrar.",
+      "deps": [
+        "A1"
+      ],
+      "type": "Soporte",
+      "owner": "Jefatura TI",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    },
+    {
+      "id": "A11",
+      "name": "Registros de acceso",
+      "C": "3",
+      "I": "4",
+      "D": "2",
+      "why": "Identifican al funcionario. Su alteración afecta la investigación. La revisión puede esperar.",
+      "deps": [],
+      "type": "Primario",
+      "owner": "Jefatura TI",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    },
+    {
+      "id": "A12",
+      "name": "Sistema de laboratorio (LIS)",
+      "C": "4",
+      "I": "5",
+      "D": "4",
+      "why": "Un resultado alterado puede afectar decisiones clínicas. Comparte información con el RCE.",
+      "deps": [
+        "A1"
+      ],
+      "type": "Soporte",
+      "owner": "Jefatura TI",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    },
+    {
+      "id": "A13",
+      "name": "Sistema de imágenes (PACS)",
+      "C": "4",
+      "I": "5",
+      "D": "4",
+      "why": "Imágenes sensibles vinculadas al diagnóstico y al RCE.",
+      "deps": [
+        "A1"
+      ],
+      "type": "Soporte",
+      "owner": "Jefatura TI",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    },
+    {
+      "id": "A14",
+      "name": "Suministro eléctrico",
+      "C": "1",
+      "I": "3",
+      "D": "4",
+      "why": "UPS y generador con pruebas mensuales.",
+      "deps": [
+        "A2"
+      ],
+      "type": "Soporte",
+      "owner": "Jefatura TI",
+      "location": "La Serena",
+      "custodian": "Equipo TI"
+    }
+  ],
+  "r": [
+    {
+      "id": "R1",
+      "name": "Cifrado del registro clínico",
+      "asset": "A4",
+      "p": 4,
+      "c": 5,
+      "source": "Atacante externo",
+      "weak": "Red plana",
+      "effect": "Pérdida de acceso y posible filtración masiva",
+      "ids": [
+        "8.22",
+        "8.13"
+      ],
+      "u": 2,
+      "v": 4,
+      "plan": "Segmentar la red para reducir P y probar restauraciones para reducir el daño a la disponibilidad.",
+      "owner": "Jefatura TI",
+      "focus": "Activos",
+      "status": "En curso",
+      "why": "La red compartida facilita que el cifrado alcance al RCE. La eventual filtración de fichas a gran escala determina la consecuencia máxima."
+    },
+    {
+      "id": "R2",
+      "name": "Acceso remoto no autorizado",
+      "asset": "A5",
+      "p": 4,
+      "c": 5,
+      "source": "Tercero con credenciales ajenas",
+      "weak": "VPN sin segundo factor",
+      "effect": "Exposición masiva de fichas",
+      "ids": [
+        "8.5",
+        "8.8"
+      ],
+      "u": 2,
+      "v": 5,
+      "plan": "Reforzar autenticación y actualizar firmware para reducir P y proteger la confidencialidad.",
+      "owner": "Jefatura TI",
+      "focus": "Activos",
+      "status": "En curso",
+      "why": "La VPN solo pide usuario y contraseña. Una cuenta comprometida podría dar acceso remoto a fichas de muchos pacientes."
+    },
+    {
+      "id": "R3",
+      "name": "Consulta indebida de fichas",
+      "asset": "A4",
+      "p": 5,
+      "c": 3,
+      "source": "Personal clínico",
+      "weak": "Permisos generales",
+      "effect": "Exposición individual de datos",
+      "ids": [
+        "8.3",
+        "8.16"
+      ],
+      "u": 2,
+      "v": 3,
+      "plan": "Restringir permisos y revisar accesos para reducir P de divulgación.",
+      "owner": "Jefatura TI",
+      "focus": "Activos",
+      "status": "En curso",
+      "why": "El personal clínico puede abrir cualquier ficha. Ya hubo una consulta injustificada, pero un reclamo por sí solo no permite estimar cuántas ocurren al año."
+    },
+    {
+      "id": "R4",
+      "name": "Pérdida del disco externo",
+      "asset": "A10",
+      "p": 3,
+      "c": 5,
+      "source": "Tercero",
+      "weak": "Traslado sin cifrado",
+      "effect": "Divulgación masiva de fichas",
+      "ids": [
+        "8.24"
+      ],
+      "u": 2,
+      "v": 2,
+      "plan": "Cifrar la copia para limitar el impacto en confidencialidad.",
+      "owner": "Jefatura TI",
+      "focus": "Activos",
+      "status": "En curso",
+      "why": "El disco mensual sale de la clínica sin cifrar. Si se pierde, quedan expuestas las fichas incluidas en la copia."
+    },
+    {
+      "id": "R5",
+      "name": "Restauración fallida",
+      "asset": "A6",
+      "p": 3,
+      "c": 4,
+      "source": "Error operativo",
+      "weak": "Falta de pruebas",
+      "effect": "Interrupción clínica de dos días",
+      "ids": [],
+      "u": "",
+      "v": "",
+      "plan": "",
+      "owner": "Jefatura TI",
+      "focus": "Activos",
+      "status": "Pendiente",
+      "why": "La clínica no ha probado una restauración completa. Para este escenario se estiman dos días sin servicio clínico."
+    },
+    {
+      "id": "R6",
+      "name": "Suplantación en pabellón",
+      "asset": "A7",
+      "p": 4,
+      "c": 3,
+      "source": "Usuario interno",
+      "weak": "Cuenta compartida",
+      "effect": "Pérdida de trazabilidad",
+      "ids": [],
+      "u": "",
+      "v": "",
+      "plan": "",
+      "owner": "Jefatura TI",
+      "focus": "Activos",
+      "status": "Pendiente",
+      "why": "La cuenta compartida en pabellón impide distinguir quién hizo cada cambio. Una revisión posterior podría atribuir una acción a la persona equivocada."
+    },
+    {
+      "id": "R7",
+      "name": "Caída de conectividad",
+      "asset": "A9",
+      "p": 3,
+      "c": 2,
+      "source": "Proveedor",
+      "weak": "Enlace único",
+      "effect": "Cobro suspendido unas horas",
+      "ids": [],
+      "u": "",
+      "v": "",
+      "plan": "",
+      "owner": "Jefatura TI",
+      "focus": "Eventos",
+      "status": "Pendiente",
+      "why": "Los bonos electrónicos dependen de un único enlace. El escenario supone que los cobros se reanudan después de unas horas."
+    },
+    {
+      "id": "R8",
+      "name": "Interrupción de urgencia superior a 4 h",
+      "asset": "A8",
+      "p": 2,
+      "c": 4,
+      "source": "Falla interna",
+      "weak": "Sin aislamiento de equipos",
+      "effect": "Posible daño reversible",
+      "ids": [],
+      "u": "",
+      "v": "",
+      "plan": "",
+      "owner": "Jefatura TI",
+      "focus": "Eventos",
+      "status": "Pendiente",
+      "why": "Las estaciones y los equipos médicos comparten la red. Si la interrupción supera el tiempo que urgencia puede operar en papel, la demora podría causar daño reversible."
+    },
+    {
+      "id": "R9",
+      "name": "Borrado de registros",
+      "asset": "A11",
+      "p": 2,
+      "c": 3,
+      "source": "Operador",
+      "weak": "Sin revisión",
+      "effect": "Investigación incompleta",
+      "ids": [],
+      "u": "",
+      "v": "",
+      "plan": "",
+      "owner": "Jefatura TI",
+      "focus": "Activos",
+      "status": "Pendiente",
+      "why": "El RCE registra los accesos, pero nadie los revisa. Si faltan registros, podría ser imposible reconstruir una consulta indebida."
+    },
+    {
+      "id": "R10",
+      "name": "Corte de energía breve",
+      "asset": "A14",
+      "p": 1,
+      "c": 2,
+      "source": "Distribuidora",
+      "weak": "Dependencia eléctrica",
+      "effect": "Demora menor con generador",
+      "ids": [],
+      "u": "",
+      "v": "",
+      "plan": "",
+      "owner": "Jefatura TI",
+      "focus": "Activos",
+      "status": "Pendiente",
+      "why": "La clínica prueba la UPS y el generador cada mes. Se considera una demora breve mientras entra en servicio el respaldo eléctrico."
+    },
+    {
+      "id": "R11",
+      "name": "Error de facturación",
+      "asset": "A9",
+      "p": 2,
+      "c": 2,
+      "source": "Operador",
+      "weak": "Sin validación adicional",
+      "effect": "Corrección manual",
+      "ids": [],
+      "u": "",
+      "v": "",
+      "plan": "",
+      "owner": "Jefatura TI",
+      "focus": "Activos",
+      "status": "Pendiente",
+      "why": "El escenario supone un error de cobro que se detecta y corrige manualmente sin interrumpir la atención."
+    },
+    {
+      "id": "R12",
+      "name": "Falla de estación",
+      "asset": "A7",
+      "p": 3,
+      "c": 1,
+      "source": "Desgaste",
+      "weak": "Equipo antiguo",
+      "effect": "Cambio inmediato de equipo",
+      "ids": [],
+      "u": "",
+      "v": "",
+      "plan": "",
+      "owner": "Jefatura TI",
+      "focus": "Activos",
+      "status": "Pendiente",
+      "why": "La consecuencia es mínima si se dispone de una estación de reemplazo. Falta confirmar que haya un equipo disponible en el turno."
+    }
+  ],
+  "c": [
+    {
+      "id": "5.1",
+      "name": "Políticas de seguridad de la información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.2",
+      "name": "Roles y responsabilidades de seguridad de la información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.3",
+      "name": "Segregación de funciones",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.4",
+      "name": "Responsabilidades de la dirección",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.5",
+      "name": "Contacto con las autoridades",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.6",
+      "name": "Contacto con grupos de interés especial",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.7",
+      "name": "Inteligencia de amenazas",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.8",
+      "name": "Seguridad de la información en la gestión de proyectos",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.9",
+      "name": "Inventario de información y otros activos asociados",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.10",
+      "name": "Uso aceptable de la información y otros activos asociados",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.11",
+      "name": "Devolución de activos",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.12",
+      "name": "Clasificación de la información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.13",
+      "name": "Etiquetado de la información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.14",
+      "name": "Transferencia de información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.15",
+      "name": "Control de acceso",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.16",
+      "name": "Gestión de identidades",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.17",
+      "name": "Información de autenticación",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.18",
+      "name": "Derechos de acceso",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.19",
+      "name": "Seguridad de la información en las relaciones con proveedores",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.20",
+      "name": "Seguridad de la información en los acuerdos con proveedores",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.21",
+      "name": "Gestión de la seguridad de la información en la cadena de suministro TIC",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.22",
+      "name": "Seguimiento, revisión y gestión de cambios de los servicios de proveedores",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.23",
+      "name": "Seguridad de la información en el uso de servicios en la nube",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.24",
+      "name": "Planificación y preparación de la gestión de incidentes",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.25",
+      "name": "Evaluación y decisión sobre eventos de seguridad de la información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.26",
+      "name": "Respuesta a incidentes de seguridad de la información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.27",
+      "name": "Aprendizaje de los incidentes de seguridad de la información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.28",
+      "name": "Recopilación de evidencias",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.29",
+      "name": "Seguridad de la información durante una interrupción",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.30",
+      "name": "Preparación de las TIC para la continuidad del negocio",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.31",
+      "name": "Requisitos legales, estatutarios, reglamentarios y contractuales",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.32",
+      "name": "Derechos de propiedad intelectual",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.33",
+      "name": "Protección de los registros",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.34",
+      "name": "Privacidad y protección de la información de identificación personal",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.35",
+      "name": "Revisión independiente de la seguridad de la información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.36",
+      "name": "Cumplimiento de políticas, normas y estándares de seguridad",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "5.37",
+      "name": "Procedimientos de operación documentados",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "6.1",
+      "name": "Selección",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "6.2",
+      "name": "Términos y condiciones del empleo",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "6.3",
+      "name": "Concienciación, educación y formación en seguridad de la información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "6.4",
+      "name": "Proceso disciplinario",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "6.5",
+      "name": "Responsabilidades tras la desvinculación o cambio de empleo",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "6.6",
+      "name": "Acuerdos de confidencialidad o no divulgación",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "6.7",
+      "name": "Trabajo remoto",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "6.8",
+      "name": "Reporte de eventos de seguridad de la información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.1",
+      "name": "Perímetros de seguridad física",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.2",
+      "name": "Controles físicos de entrada",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.3",
+      "name": "Seguridad de oficinas, salas e instalaciones",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.4",
+      "name": "Monitoreo de la seguridad física",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.5",
+      "name": "Protección contra amenazas físicas y ambientales",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.6",
+      "name": "Trabajo en áreas seguras",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.7",
+      "name": "Escritorio y pantalla limpios",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.8",
+      "name": "Ubicación y protección de equipos",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.9",
+      "name": "Seguridad de los activos fuera de las instalaciones",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.10",
+      "name": "Medios de almacenamiento",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.11",
+      "name": "Servicios de suministro",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.12",
+      "name": "Seguridad del cableado",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.13",
+      "name": "Mantenimiento de equipos",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "7.14",
+      "name": "Eliminación o reutilización segura de equipos",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.1",
+      "name": "Dispositivos de punto final del usuario",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.2",
+      "name": "Derechos de acceso privilegiado",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.3",
+      "name": "Restricción del acceso a la información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.4",
+      "name": "Acceso al código fuente",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.5",
+      "name": "Autenticación segura",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.6",
+      "name": "Gestión de la capacidad",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.7",
+      "name": "Protección contra malware",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.8",
+      "name": "Gestión de vulnerabilidades técnicas",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.9",
+      "name": "Gestión de la configuración",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.10",
+      "name": "Eliminación de información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.11",
+      "name": "Enmascaramiento de datos",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.12",
+      "name": "Prevención de fuga de datos",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.13",
+      "name": "Respaldo de la información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.14",
+      "name": "Redundancia de las instalaciones de procesamiento de información",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.15",
+      "name": "Registro",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.16",
+      "name": "Actividades de monitoreo",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.17",
+      "name": "Sincronización de relojes",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.18",
+      "name": "Uso de programas utilitarios privilegiados",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.19",
+      "name": "Instalación de software en sistemas operacionales",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.20",
+      "name": "Seguridad de redes",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.21",
+      "name": "Seguridad de los servicios de red",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.22",
+      "name": "Segregación de redes",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.23",
+      "name": "Filtrado web",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.24",
+      "name": "Uso de criptografía",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.25",
+      "name": "Ciclo de vida de desarrollo seguro",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.26",
+      "name": "Requisitos de seguridad de las aplicaciones",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.27",
+      "name": "Principios de arquitectura e ingeniería de sistemas seguros",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.28",
+      "name": "Codificación segura",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.29",
+      "name": "Pruebas de seguridad en desarrollo y aceptación",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.30",
+      "name": "Desarrollo externalizado",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.31",
+      "name": "Separación de los entornos de desarrollo, prueba y producción",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.32",
+      "name": "Gestión de cambios",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.33",
+      "name": "Información de pruebas",
+      "status": "Sin evaluar"
+    },
+    {
+      "id": "8.34",
+      "name": "Protección de los sistemas de información durante las pruebas de auditoría",
+      "status": "Sin evaluar"
+    }
+  ],
+  "drp": [
+    {
+      "id": "D1",
+      "name": "Recuperación del registro clínico · Noviembre de 2026",
+      "asset": "A4",
+      "risk": "R1",
+      "owner": "Jefatura TI",
+      "rpo": "4",
+      "rto": "6",
+      "mtd": "12",
+      "mbco": "Urgencia y pabellones en papel. Suspender la atención ambulatoria.",
+      "capacity": "El NAS recibe una copia diaria, pero comparte el dominio. El disco externo se actualiza mensualmente. No hay pruebas completas documentadas que acrediten el RTO.",
+      "backup": "2026-11-01T02:00",
+      "start": "2026-11-20T21:30",
+      "detect": "2026-11-20T23:00",
+      "declare": "2026-11-20T23:20",
+      "restore": "2026-11-24T09:30",
+      "end": "2026-11-26T09:30",
+      "facts": "El 21 de noviembre a la 01:00 se confirmó el cifrado del NAS. Se recuperó el disco del día 1. Urgencia pasó a papel a las 23:00. Falta verificar la continuidad de pabellones. La operación normal requirió digitar fichas y validar LIS y PACS.",
+      "link": "Enlace de fibra · proveedor único",
+      "period": "8760",
+      "outages": "2;5;5",
+      "tests": "0",
+      "passed": "0",
+      "steps": "1. Activar la contingencia y asignar responsables.\n2. Verificar la contención y la integridad de la copia aislada.\n3. Recuperar el RCE en infraestructura validada.\n4. Conciliar fichas en papel y probar la integración con LIS y PACS.\n5. Registrar la aprobación de la Dirección Médica y TI antes de reabrir.",
+      "copies": "Propuesta para el ejercicio. Producción, respaldo local aislado y copia externa cifrada. Dos medios, una copia fuera del sitio y otra inmutable. Incrementales cada 4 h. Verificación diaria y restauración mensual en entorno aislado con cero errores.",
+      "sla": "Propuesta para LIS y PACS. Respuesta en 30 minutos y recuperación en 4 horas. Validación conjunta de interfaces en cada simulacro anual.",
+      "ctrl0": "8.13",
+      "ctrl1": "5.30",
+      "ctrl2": "5.29",
+      "action0": "El NAS quedó cifrado. Probar copias aisladas con una antigüedad máxima de 4 h.",
+      "action1": "Se reinstalaron servidores sin un procedimiento probado. Ensayar la recuperación completa y medir su duración.",
+      "action2": "La conciliación demoró 48 h. Preparar la digitación y la validación con proveedores antes de la restauración."
+    }
+  ],
+  "incidents": [
+    {
+      "id": "INC-001",
+      "name": "Cifrado de servidores del registro clínico",
+      "asset": "A4",
+      "risk": "R1",
+      "plan": "D1",
+      "owner": "Jefatura TI",
+      "severity": "Crítica",
+      "status": "Recuperado",
+      "start": "2026-11-20T21:30",
+      "detect": "2026-11-20T23:00",
+      "contained": "",
+      "restored": "2026-11-26T09:30",
+      "closed": "",
+      "impact": "Interrupción del RCE y pérdida de acceso al historial clínico. La copia diaria del NAS también quedó cifrada.",
+      "actions": "Urgencia pasó a papel. TI declaró el desastre a las 23:20. El RCE se restauró el día 24 y se verificaron las interfaces de LIS y PACS el día 26.",
+      "evidence": "Actividad 6, cronología forense de noviembre de 2026. No se indica la hora de contención ni el cierre formal.",
+      "lessons": "Evaluar copias aisladas y probar la restauración completa."
+    }
+  ]
+}
